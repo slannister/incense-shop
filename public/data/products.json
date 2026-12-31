@@ -1,17 +1,17 @@
 [
   {
     "id": "0a657b83-5ed3-4ea2-a6c7-26b47a30d020_0",
-    "name": "0A657B83-5ED3-4EA2-A6C7-26B47A30D020_0",
-    "categoryId": "A",
-    "category": "祈福燈具",
+    "name": "福祿壽補財庫禮盒",
+    "categoryId": "B",
+    "category": "祭祀供品",
     "price": 680,
     "currency": "TWD",
-    "description": "祈求財運與光明的燭燈與禮盒，適合神桌或居家供奉。",
+    "description": "福祿壽三星並列，紅底金框配上補財庫字樣。",
     "inStock": 8,
     "image": "images/products/0A657B83-5ED3-4EA2-A6C7-26B47A30D020_0.jpg",
     "highlights": [
-      "祈福燈具",
-      "真實商品實拍"
+      "三星",
+      "補運"
     ],
     "gallery": [
       "images/products/0A657B83-5ED3-4EA2-A6C7-26B47A30D020_0.jpg"
@@ -19,17 +19,17 @@
   },
   {
     "id": "0dadaa16-cad9-4c1d-a7fc-c104532be0d3",
-    "name": "0DADAA16-CAD9-4C1D-A7FC-C104532BE0D3",
+    "name": "五行轉運燈 01",
     "categoryId": "A",
     "category": "祈福燈具",
     "price": 740,
     "currency": "TWD",
-    "description": "祈求財運與光明的燭燈與禮盒，適合神桌或居家供奉。",
+    "description": "五色燈身搭配金色上蓋，盒面印有五行轉運燈。",
     "inStock": 21,
     "image": "images/products/0DADAA16-CAD9-4C1D-A7FC-C104532BE0D3.jpg",
     "highlights": [
-      "祈福燈具",
-      "真實商品實拍"
+      "五色",
+      "金蓋"
     ],
     "gallery": [
       "images/products/0DADAA16-CAD9-4C1D-A7FC-C104532BE0D3.jpg"
@@ -37,17 +37,17 @@
   },
   {
     "id": "0dadaa16-cad9-4c1d-a7fc-c104532be0d3_0",
-    "name": "0DADAA16-CAD9-4C1D-A7FC-C104532BE0D3_0",
+    "name": "五行轉運燈 02",
     "categoryId": "A",
     "category": "祈福燈具",
     "price": 800,
     "currency": "TWD",
-    "description": "祈求財運與光明的燭燈與禮盒，適合神桌或居家供奉。",
+    "description": "紅黃藍三色外盒，搭配印有五行圖案的燈身。",
     "inStock": 27,
     "image": "images/products/0DADAA16-CAD9-4C1D-A7FC-C104532BE0D3_0.jpg",
     "highlights": [
-      "祈福燈具",
-      "真實商品實拍"
+      "五色",
+      "金蓋"
     ],
     "gallery": [
       "images/products/0DADAA16-CAD9-4C1D-A7FC-C104532BE0D3_0.jpg"
@@ -55,17 +55,17 @@
   },
   {
     "id": "3e297e05-530b-44df-9829-1de8fa1e4b71_0",
-    "name": "3E297E05-530B-44DF-9829-1DE8FA1E4B71_0",
-    "categoryId": "A",
-    "category": "祈福燈具",
+    "name": "招財進寶提盒",
+    "categoryId": "B",
+    "category": "祭祀供品",
     "price": 860,
     "currency": "TWD",
-    "description": "祈求財運與光明的燭燈與禮盒，適合神桌或居家供奉。",
+    "description": "紅色提繩與金元寶圖案，盒面印有補運添福。",
     "inStock": 10,
     "image": "images/products/3E297E05-530B-44DF-9829-1DE8FA1E4B71_0.jpg",
     "highlights": [
-      "祈福燈具",
-      "真實商品實拍"
+      "補運",
+      "財神"
     ],
     "gallery": [
       "images/products/3E297E05-530B-44DF-9829-1DE8FA1E4B71_0.jpg"
@@ -73,37 +73,35 @@
   },
   {
     "id": "5f530e45-04aa-460e-9b97-e23cea8f9ea4_0",
-    "name": "5F530E45-04AA-460E-9B97-E23CEA8F9EA4_0",
-    "categoryId": "A",
-    "category": "祈福燈具",
+    "name": "武財神立體供品",
+    "categoryId": "B",
+    "category": "祭祀供品",
     "price": 920,
     "currency": "TWD",
-    "description": "祈求財運與光明的燭燈與禮盒，適合神桌或居家供奉。",
+    "description": "扇形背板搭配騎虎武財神，前方是雙門造型的供品。",
     "inStock": 21,
     "image": "images/products/5F530E45-04AA-460E-9B97-E23CEA8F9EA4_0.jpg",
     "highlights": [
-      "祈福燈具",
-      "真實商品實拍"
+      "招財",
+      "武財神"
     ],
     "gallery": [
-      "images/products/5F530E45-04AA-460E-9B97-E23CEA8F9EA4_0.jpg",
-      "images/products/5F530E45-04AA-460E-9B97-E23CEA8F9EA4_0.jpg",
       "images/products/5F530E45-04AA-460E-9B97-E23CEA8F9EA4_0.jpg"
     ]
   },
   {
     "id": "114b6aad-5230-4bbb-aa15-153616adc931_0",
-    "name": "114B6AAD-5230-4BBB-AA15-153616ADC931_0",
-    "categoryId": "B",
-    "category": "神尊供奉用品",
+    "name": "虎爺轉運金",
+    "categoryId": "C",
+    "category": "虎爺擺飾",
     "price": 720,
     "currency": "TWD",
-    "description": "結合福德正神、延壽燈與招財設計的供桌禮盒。",
+    "description": "黑金虎紋搭配六角底座，底座印有轉運金字樣。",
     "inStock": 14,
     "image": "images/products/114B6AAD-5230-4BBB-AA15-153616ADC931_0.jpg",
     "highlights": [
-      "神尊供奉用品",
-      "真實商品實拍"
+      "黑金",
+      "招財"
     ],
     "gallery": [
       "images/products/114B6AAD-5230-4BBB-AA15-153616ADC931_0.jpg"
@@ -111,17 +109,17 @@
   },
   {
     "id": "7cd797b9-20e5-483b-addc-e5a5feefd3a7_0",
-    "name": "7CD797B9-20E5-483B-ADDC-E5A5FEEFD3A7_0",
+    "name": "開運寶箱",
     "categoryId": "B",
-    "category": "神尊供奉用品",
+    "category": "祭祀供品",
     "price": 800,
     "currency": "TWD",
-    "description": "結合福德正神、延壽燈與招財設計的供桌禮盒。",
+    "description": "紅金配色的拱頂寶箱，箱身以財利圖案裝飾。",
     "inStock": 33,
     "image": "images/products/7CD797B9-20E5-483B-ADDC-E5A5FEEFD3A7_0.jpg",
     "highlights": [
-      "神尊供奉用品",
-      "真實商品實拍"
+      "招財",
+      "寶箱"
     ],
     "gallery": [
       "images/products/7CD797B9-20E5-483B-ADDC-E5A5FEEFD3A7_0.jpg"
@@ -129,17 +127,17 @@
   },
   {
     "id": "82da77e4-eeae-4e91-bdb2-0f1ae3cadf82",
-    "name": "82DA77E4-EEAE-4E91-BDB2-0F1AE3CADF82",
-    "categoryId": "B",
-    "category": "神尊供奉用品",
+    "name": "七星延壽燈 01",
+    "categoryId": "A",
+    "category": "祈福燈具",
     "price": 880,
     "currency": "TWD",
-    "description": "結合福德正神、延壽燈與招財設計的供桌禮盒。",
+    "description": "紅黃漸層燈身，盒面以七星圖案點綴。",
     "inStock": 8,
     "image": "images/products/82DA77E4-EEAE-4E91-BDB2-0F1AE3CADF82.jpg",
     "highlights": [
-      "神尊供奉用品",
-      "真實商品實拍"
+      "七星",
+      "祈福"
     ],
     "gallery": [
       "images/products/82DA77E4-EEAE-4E91-BDB2-0F1AE3CADF82.jpg"
@@ -147,17 +145,17 @@
   },
   {
     "id": "82da77e4-eeae-4e91-bdb2-0f1ae3cadf82_0",
-    "name": "82DA77E4-EEAE-4E91-BDB2-0F1AE3CADF82_0",
-    "categoryId": "B",
-    "category": "神尊供奉用品",
+    "name": "七星延壽燈 02",
+    "categoryId": "A",
+    "category": "祈福燈具",
     "price": 960,
     "currency": "TWD",
-    "description": "結合福德正神、延壽燈與招財設計的供桌禮盒。",
+    "description": "金色上蓋與直式彩色包裝，燈身飾有七星圖案。",
     "inStock": 19,
     "image": "images/products/82DA77E4-EEAE-4E91-BDB2-0F1AE3CADF82_0.jpg",
     "highlights": [
-      "神尊供奉用品",
-      "真實商品實拍"
+      "七星",
+      "祈福"
     ],
     "gallery": [
       "images/products/82DA77E4-EEAE-4E91-BDB2-0F1AE3CADF82_0.jpg"
@@ -165,17 +163,17 @@
   },
   {
     "id": "8fe2a0db-c2fa-4719-865f-670aeefbf85d_0",
-    "name": "8FE2A0DB-C2FA-4719-865F-670AEEFBF85D_0",
+    "name": "福德正神禮盒",
     "categoryId": "B",
-    "category": "神尊供奉用品",
+    "category": "祭祀供品",
     "price": 1040,
     "currency": "TWD",
-    "description": "結合福德正神、延壽燈與招財設計的供桌禮盒。",
+    "description": "紅底金框搭配土地公神像，正面印有福德正神。",
     "inStock": 20,
     "image": "images/products/8FE2A0DB-C2FA-4719-865F-670AEEFBF85D_0.jpg",
     "highlights": [
-      "神尊供奉用品",
-      "真實商品實拍"
+      "土地公",
+      "祈福"
     ],
     "gallery": [
       "images/products/8FE2A0DB-C2FA-4719-865F-670AEEFBF85D_0.jpg"
@@ -183,17 +181,17 @@
   },
   {
     "id": "cd4cb208-7c5b-418f-aaa0-7fe86f90290d_0",
-    "name": "CD4CB208-7C5B-418F-AAA0-7FE86F90290D_0",
+    "name": "開運金庄供品",
     "categoryId": "B",
-    "category": "神尊供奉用品",
+    "category": "祭祀供品",
     "price": 1120,
     "currency": "TWD",
-    "description": "結合福德正神、延壽燈與招財設計的供桌禮盒。",
+    "description": "黃底紅框的直式包裝，印有福德正神圖像。",
     "inStock": 16,
     "image": "images/products/CD4CB208-7C5B-418F-AAA0-7FE86F90290D_0.jpg",
     "highlights": [
-      "神尊供奉用品",
-      "真實商品實拍"
+      "土地公",
+      "開運"
     ],
     "gallery": [
       "images/products/CD4CB208-7C5B-418F-AAA0-7FE86F90290D_0.jpg"
@@ -201,17 +199,17 @@
   },
   {
     "id": "dfdaded8-b21b-415f-b5d2-e70529715bdf",
-    "name": "DFDADED8-B21B-415F-B5D2-E70529715BDF",
+    "name": "金壽祝禮盒 01",
     "categoryId": "B",
-    "category": "神尊供奉用品",
+    "category": "祭祀供品",
     "price": 1200,
     "currency": "TWD",
-    "description": "結合福德正神、延壽燈與招財設計的供桌禮盒。",
+    "description": "雙龍環繞桃形圖案，金色外盒印有光恩答叩。",
     "inStock": 12,
     "image": "images/products/DFDADED8-B21B-415F-B5D2-E70529715BDF.jpg",
     "highlights": [
-      "神尊供奉用品",
-      "真實商品實拍"
+      "雙龍",
+      "祝壽"
     ],
     "gallery": [
       "images/products/DFDADED8-B21B-415F-B5D2-E70529715BDF.jpg"
@@ -219,17 +217,17 @@
   },
   {
     "id": "dfdaded8-b21b-415f-b5d2-e70529715bdf_0",
-    "name": "DFDADED8-B21B-415F-B5D2-E70529715BDF_0",
+    "name": "金壽祝禮盒 02",
     "categoryId": "B",
-    "category": "神尊供奉用品",
+    "category": "祭祀供品",
     "price": 1280,
     "currency": "TWD",
-    "description": "結合福德正神、延壽燈與招財設計的供桌禮盒。",
+    "description": "橫式金色盒身，雙龍與壽桃圖案置於中央。",
     "inStock": 33,
     "image": "images/products/DFDADED8-B21B-415F-B5D2-E70529715BDF_0.jpg",
     "highlights": [
-      "神尊供奉用品",
-      "真實商品實拍"
+      "雙龍",
+      "祝壽"
     ],
     "gallery": [
       "images/products/DFDADED8-B21B-415F-B5D2-E70529715BDF_0.jpg"
@@ -237,17 +235,17 @@
   },
   {
     "id": "f30c3842-02a7-46e0-bd90-bf256f09ea14_0",
-    "name": "F30C3842-02A7-46E0-BD90-BF256F09EA14_0",
+    "name": "天官賜福提盒",
     "categoryId": "B",
-    "category": "神尊供奉用品",
+    "category": "祭祀供品",
     "price": 1360,
     "currency": "TWD",
-    "description": "結合福德正神、延壽燈與招財設計的供桌禮盒。",
+    "description": "紅色提繩的橫式禮盒，正面以天官賜福為題。",
     "inStock": 17,
     "image": "images/products/F30C3842-02A7-46E0-BD90-BF256F09EA14_0.jpg",
     "highlights": [
-      "神尊供奉用品",
-      "真實商品實拍"
+      "補財庫",
+      "祈福"
     ],
     "gallery": [
       "images/products/F30C3842-02A7-46E0-BD90-BF256F09EA14_0.jpg"
@@ -255,17 +253,17 @@
   },
   {
     "id": "399a3666-5c24-48b7-8c23-5d0c28365d51_0",
-    "name": "399A3666-5C24-48B7-8C23-5D0C28365D51_0",
-    "categoryId": "C",
-    "category": "招財虎爺擺飾",
+    "name": "五路發財金",
+    "categoryId": "B",
+    "category": "祭祀供品",
     "price": 760,
     "currency": "TWD",
-    "description": "虎爺主題的招財紙紮與陣頭造型，象徵鎮煞納福。",
+    "description": "盒面印有五位財神，紅邊金底搭配五路發財金字樣。",
     "inStock": 26,
     "image": "images/products/399A3666-5C24-48B7-8C23-5D0C28365D51_0.jpg",
     "highlights": [
-      "招財虎爺擺飾",
-      "真實商品實拍"
+      "財神",
+      "招財"
     ],
     "gallery": [
       "images/products/399A3666-5C24-48B7-8C23-5D0C28365D51_0.jpg"
@@ -273,17 +271,17 @@
   },
   {
     "id": "5fcfd414-0003-43f0-abbe-96f8ffb876f3_0",
-    "name": "5FCFD414-0003-43F0-ABBE-96F8FFB876F3_0",
+    "name": "虎爺抱元寶",
     "categoryId": "C",
-    "category": "招財虎爺擺飾",
+    "category": "虎爺擺飾",
     "price": 830,
     "currency": "TWD",
-    "description": "虎爺主題的招財紙紮與陣頭造型，象徵鎮煞納福。",
+    "description": "圓眼虎爺搭配大型金元寶，下方是紅金色底座。",
     "inStock": 14,
     "image": "images/products/5FCFD414-0003-43F0-ABBE-96F8FFB876F3_0.jpg",
     "highlights": [
-      "招財虎爺擺飾",
-      "真實商品實拍"
+      "招財",
+      "元寶"
     ],
     "gallery": [
       "images/products/5FCFD414-0003-43F0-ABBE-96F8FFB876F3_0.jpg"
@@ -291,17 +289,17 @@
   },
   {
     "id": "6f664349-d809-4a12-94e7-869a099e35ef_0",
-    "name": "6F664349-D809-4A12-94E7-869A099E35EF_0",
-    "categoryId": "C",
-    "category": "招財虎爺擺飾",
+    "name": "元寶造型提盒",
+    "categoryId": "B",
+    "category": "祭祀供品",
     "price": 900,
     "currency": "TWD",
-    "description": "虎爺主題的招財紙紮與陣頭造型，象徵鎮煞納福。",
+    "description": "金元寶造型搭配紅色提繩，兩側帶有紅金紋飾。",
     "inStock": 28,
     "image": "images/products/6F664349-D809-4A12-94E7-869A099E35EF_0.jpg",
     "highlights": [
-      "招財虎爺擺飾",
-      "真實商品實拍"
+      "招財",
+      "金元寶"
     ],
     "gallery": [
       "images/products/6F664349-D809-4A12-94E7-869A099E35EF_0.jpg"
@@ -309,17 +307,17 @@
   },
   {
     "id": "bc3ebd62-bf19-4963-92d5-4696e34195ee_0",
-    "name": "BC3EBD62-BF19-4963-92D5-4696E34195EE_0",
+    "name": "虎爺與金斗",
     "categoryId": "C",
-    "category": "招財虎爺擺飾",
+    "category": "虎爺擺飾",
     "price": 970,
     "currency": "TWD",
-    "description": "虎爺主題的招財紙紮與陣頭造型，象徵鎮煞納福。",
+    "description": "虎爺立於紅色供台，身旁搭配金色斗形擺飾。",
     "inStock": 27,
     "image": "images/products/BC3EBD62-BF19-4963-92D5-4696E34195EE_0.jpg",
     "highlights": [
-      "招財虎爺擺飾",
-      "真實商品實拍"
+      "金斗",
+      "招財"
     ],
     "gallery": [
       "images/products/BC3EBD62-BF19-4963-92D5-4696E34195EE_0.jpg"

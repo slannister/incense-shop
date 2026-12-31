@@ -13,7 +13,7 @@
         <nav class="site-nav">
           <button class="cart-button" aria-expanded="false" aria-controls="cart-panel">
             <span class="cart-button__label">購物車</span>
-            <span class="cart-count" data-cart-count>0</span>
+            <span class="cart-count" aria-live="polite" data-cart-count>0</span>
           </button>
         </nav>
       </div>
@@ -23,19 +23,20 @@
       <section class="hero">
         <div class="container hero__content">
           <div class="hero__text">
-            <p class="eyebrow">金紙 &amp; 香</p>
+            <p class="eyebrow">臺中沙鹿　／　祭祀選物</p>
             <h1>誠敬之道<br>讓祝福與思念長存</h1>
             <p class="hero__description">
-              這個 POC 示範了商品列表、購物車與下單流程，作為自建電商網站的出發點。
+              從一盞延壽燈到一盒祝壽金，依照祭拜對象與心願挑選供品。
             </p>
             <div class="hero__actions">
               <a class="btn btn--primary" href="#products">探索商品</a>
               <button class="btn btn--ghost" data-open-cart>查看購物車</button>
             </div>
           </div>
-          <div class="hero__visual" role="presentation">
-            <div class="hero__card">本月熱銷</div>
-          </div>
+          <a class="hero__visual" href="product.html?id=5fcfd414-0003-43f0-abbe-96f8ffb876f3_0">
+            <img src="images/products/5FCFD414-0003-43F0-ABBE-96F8FFB876F3_0.jpg" fetchpriority="high" alt="虎爺抱元寶" />
+            <span>虎爺抱元寶　查看商品 ↗</span>
+          </a>
         </div>
       </section>
 
@@ -44,19 +45,26 @@
           <header class="product-section__header">
             <div class="product-section__header-main">
               <h2>精選商品</h2>
-              <p>滿額享免運，馬上挑選喜歡的好物。</p>
+              <p role="status" data-results></p>
             </div>
             <div class="filter-search">
               <input
                 type="search"
-                placeholder="輸入關鍵字，例如：祈福、虎爺"
+                aria-label="搜尋商品"
+                placeholder="搜尋商品，例如 虎爺 元寶"
                 data-product-search
               />
             </div>
           </header>
 
           <div class="product-filters">
-            <div class="filter-categories" data-category-filter></div>
+            <div class="filter-categories" role="group" aria-label="商品分類" data-category-filter></div>
+            <select aria-label="商品排序" data-sort>
+              <option value="">精選排序</option>
+              <option value="low">價格由低到高</option>
+              <option value="high">價格由高到低</option>
+            </select>
+            <button class="filter-reset" type="button" hidden data-reset>清除篩選</button>
           </div>
 
           <div class="product-grid" data-product-list>
@@ -120,6 +128,7 @@
       </article>
     </template>
 
+    <script src="shop.js" defer></script>
     <script src="cart-store.js" defer></script>
     <script src="app.js" defer></script>
   </body>

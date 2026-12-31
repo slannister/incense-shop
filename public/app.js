@@ -5,7 +5,7 @@
     products: [],
     filtered: [],
     cart: [],
-    filters: { keyword: '', categoryId: 'all' },
+    filters: { keyword: '', categoryId: 'all', sort: '' },
     categories: [],
     pagination: { currentPage: 1, pageSize: PAGE_SIZE, totalPages: 0 }
   };
@@ -13,6 +13,9 @@
   const els = {
     productList: document.querySelector('[data-product-list]'),
     loadingState: document.querySelector('[data-loading-state]'),
+    sort: document.querySelector('[data-sort]'),
+    resultCount: document.querySelector('[data-results]'),
+    resetFilters: document.querySelector('[data-reset]'),
     search: document.querySelector('[data-product-search]'),
     categoryFilter: document.querySelector('[data-category-filter]'),
     pagination: document.querySelector('[data-pagination]'),
@@ -36,26 +39,12 @@
     maximumFractionDigits: 0
   });
 
-  function readCartFromStore() {
-    if (typeof window === 'undefined' || !window.CartStore) {
-      return [];
-    }
-    return window.CartStore.readCart();
-  }
-
-  function persistCart() {
-    if (typeof window === 'undefined' || !window.CartStore) {
-      return;
-    }
-    window.CartStore.writeCart(state.cart);
-  }
-
   function formatPrice(value) {
     return currencyFormatter.format(value);
   }
 
   function syncCartFromStore() {
-    state.cart = readCartFromStore();
+    state.cart = CartStore.readCart();
     renderCart();
     updateCartCount();
   }
@@ -71,7 +60,7 @@
         map.set(id, {
           id,
           label,
-          display: `${label}（${id} 類）`,
+          display: label,
           count: 0
         });
       }
@@ -114,6 +103,7 @@
       .forEach(button => {
         const categoryId = button.dataset.categoryId;
         button.classList.toggle('is-active', categoryId === state.filters.categoryId);
+        button.setAttribute('aria-pressed', String(categoryId === state.filters.categoryId));
       });
   }
 
@@ -171,6 +161,7 @@
         button.disabled = true;
       }
       if (isActive) {
+        button.setAttribute('aria-current', 'page');
         button.classList.add('is-active');
       }
       return button;
@@ -199,22 +190,9 @@
 
   function applyFilters(options = {}) {
     const { resetPage = false } = options;
-    const keyword = state.filters.keyword.trim().toLowerCase();
-    const categoryId = state.filters.categoryId;
-
-    state.filtered = state.products.filter(product => {
-      const name = (product.name || '').toLowerCase();
-      const description = (product.description || '').toLowerCase();
-      const category = (product.category || '').toLowerCase();
-      const matchesKeyword =
-        !keyword ||
-        name.includes(keyword) ||
-        description.includes(keyword) ||
-        category.includes(keyword);
-      const matchesCategory = categoryId === 'all' || product.categoryId === categoryId;
-      return matchesKeyword && matchesCategory;
-    });
-
+    state.filtered = Shop.search(state.products, state.filters);
+    els.resultCount.textContent = `共 ${state.filtered.length} 件商品`;
+    els.resetFilters.hidden = !(state.filters.keyword || state.filters.categoryId !== 'all' || state.filters.sort);
     updatePaginationMeta(resetPage);
   }
 
@@ -226,22 +204,21 @@
   async function fetchProducts() {
     setLoading(true);
     try {
-      const response = await fetch('data/products.json');
-      if (!response.ok) {
-        throw new Error('無法取得商品資料');
+      const { products, canOrder } = await CartStore.ready;
+      state.products = products;
+      syncCartFromStore();
+      if (!canOrder) {
+        els.checkout.textContent = '展示模式，暫不接單';
+        els.checkout.disabled = true;
       }
-      const data = await response.json();
-      const items = Array.isArray(data) ? data : Array.isArray(data.items) ? data.items : [];
-      state.products = items;
-      state.filters = { keyword: '', categoryId: 'all' };
+      if (!shouldLoadProducts) return;
+      state.filters.keyword = els.search.value;
+      state.filters.sort = els.sort.value;
       state.categories = buildCategories(state.products);
       renderCategoryFilter();
       applyFilters({ resetPage: true });
       renderProducts();
       setActiveCategoryButton();
-      if (els.search) {
-        els.search.value = '';
-      }
     } catch (error) {
       console.error(error);
       renderError('載入商品失敗，請稍後再試。');
@@ -287,7 +264,6 @@
 
   function renderProductCard(product) {
     const template = els.productTemplate.content.cloneNode(true);
-    const imageLink = template.querySelector('.product-card__image-link');
     const image = template.querySelector('.product-card__image');
     const titleLink = template.querySelector('.product-card__title a');
     const description = template.querySelector('.product-card__description');
@@ -319,7 +295,7 @@
     }
 
     if (categoryBadge) {
-      categoryBadge.textContent = product.category ? `${product.category}（${product.categoryId} 類）` : '未分類';
+      categoryBadge.textContent = product.category || '未分類';
     }
 
     const detailHref = `product.html?id=${encodeURIComponent(product.id)}`;
@@ -330,8 +306,10 @@
     });
 
     if (addToCartBtn) {
+      addToCartBtn.disabled = product.inStock < 1;
+      if (addToCartBtn.disabled) addToCartBtn.textContent = '已售完';
       addToCartBtn.addEventListener('click', () => {
-        addToCart(product.id, 1);
+        CartStore.addItem(product.id, 1);
         toggleCart(true);
       });
     }
@@ -346,27 +324,6 @@
     }
 
     return template;
-  }
-
-  function addToCart(productId, quantity = 1) {
-    const product = state.products.find(item => item.id === productId);
-    if (!product) return;
-
-    const existing = state.cart.find(item => item.id === productId);
-
-    if (existing) {
-      existing.quantity += quantity;
-    } else {
-      state.cart.push({
-        id: product.id,
-        name: product.name,
-        price: product.price,
-        quantity
-      });
-    }
-
-    persistCart();
-    syncCartFromStore();
   }
 
   function updateCartCount() {
@@ -398,24 +355,32 @@
 
       wrapper.innerHTML = `
         <div class="cart-item__header">
-          <h4 class="cart-item__title">${item.name}</h4>
+          <h4 class="cart-item__title"></h4>
           <span class="cart-item__price">${formatPrice(item.price * item.quantity)}</span>
         </div>
         <div class="cart-item__controls">
           <button type="button" data-action="decrease" aria-label="減少數量">−</button>
           <span>${item.quantity}</span>
           <button type="button" data-action="increase" aria-label="增加數量">＋</button>
-          <button type="button" data-action="remove" aria-label="移除">移除</button>
+          <button type="button" data-action="remove">移除</button>
         </div>
       `;
 
+      wrapper.querySelector('.cart-item__title').textContent = item.name;
+      if (item.quantity >= item.inStock) {
+        wrapper.querySelector('[data-action="increase"]').disabled = true;
+        wrapper.querySelector('.cart-item__controls span').textContent = `${item.quantity}（上限）`;
+      }
       wrapper.addEventListener('click', event => {
         const action = event.target.dataset.action;
         if (!action) return;
         event.stopPropagation();
-        if (action === 'increase') incrementItem(item.id);
-        if (action === 'decrease') decrementItem(item.id);
-        if (action === 'remove') removeItem(item.id);
+        if (action === 'increase') {
+          CartStore.addItem(item.id, 1);
+        } else {
+          item.quantity = action === 'remove' ? 0 : item.quantity - 1;
+          CartStore.writeCart(state.cart);
+        }
       });
 
       els.cartBody.appendChild(wrapper);
@@ -429,32 +394,6 @@
     }
   }
 
-  function incrementItem(productId) {
-    const item = state.cart.find(cartItem => cartItem.id === productId);
-    if (!item) return;
-    item.quantity += 1;
-    persistCart();
-    syncCartFromStore();
-  }
-
-  function decrementItem(productId) {
-    const item = state.cart.find(cartItem => cartItem.id === productId);
-    if (!item) return;
-    item.quantity -= 1;
-    if (item.quantity <= 0) {
-      removeItem(productId);
-      return;
-    }
-    persistCart();
-    syncCartFromStore();
-  }
-
-  function removeItem(productId) {
-    state.cart = state.cart.filter(item => item.id !== productId);
-    persistCart();
-    syncCartFromStore();
-  }
-
   function toggleCart(shouldOpen) {
     if (!els.cartPanel || !els.cartButton) return;
     const isOpen = shouldOpen !== undefined ? shouldOpen : els.cartPanel.hidden;
@@ -463,7 +402,8 @@
   }
 
   async function handleCheckout() {
-    if (!state.cart.length) return;
+    if (!state.cart.length || els.checkout.disabled) return;
+    els.checkout.disabled = true;
 
     const payload = {
       cart: state.cart.map(item => ({ id: item.id, quantity: item.quantity })),
@@ -486,13 +426,13 @@
 
       const data = await response.json();
       alert(`訂單建立成功：${data.order.id}`);
-      state.cart = [];
-      persistCart();
-      syncCartFromStore();
+      CartStore.writeCart([]);
       toggleCart(false);
     } catch (error) {
       console.error(error);
       alert('下單失敗，請稍後再試。');
+    } finally {
+      els.checkout.disabled = false;
     }
   }
 
@@ -508,17 +448,23 @@
       }
     });
 
-    if (els.search) {
-      let debounceTimer;
-      els.search.addEventListener('input', event => {
-        clearTimeout(debounceTimer);
-        debounceTimer = setTimeout(() => {
-          state.filters.keyword = event.target.value || '';
-          applyFilters({ resetPage: true });
-          renderProducts();
-        }, 200);
-      });
+    function refresh() {
+      state.filters.keyword = els.search.value.trim();
+      state.filters.sort = els.sort.value;
+      applyFilters({ resetPage: true });
+      renderProducts();
+      setActiveCategoryButton();
     }
+
+    els.search?.addEventListener('input', refresh);
+    els.sort?.addEventListener('change', refresh);
+    els.resetFilters?.addEventListener('click', () => {
+      els.search.value = '';
+      els.sort.value = '';
+      state.filters.categoryId = 'all';
+      refresh();
+      els.search.focus();
+    });
 
     els.categoryFilter?.addEventListener('click', event => {
       const button = event.target.closest('[data-category-id]');
@@ -526,9 +472,7 @@
       const categoryId = button.dataset.categoryId;
       if (!categoryId || state.filters.categoryId === categoryId) return;
       state.filters.categoryId = categoryId;
-      applyFilters({ resetPage: true });
-      renderProducts();
-      setActiveCategoryButton();
+      refresh();
     });
 
     els.pagination?.addEventListener('click', event => {
@@ -546,14 +490,13 @@
     });
 
     window.addEventListener('cart:updated', syncCartFromStore);
+    window.addEventListener('pageshow', syncCartFromStore);
+    window.addEventListener('storage', syncCartFromStore);
   }
 
   function init() {
     bindEvents();
-    syncCartFromStore();
-    if (shouldLoadProducts) {
-      fetchProducts();
-    }
+    fetchProducts();
   }
 
   init();

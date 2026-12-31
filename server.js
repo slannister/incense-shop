@@ -1,3 +1,4 @@
+const Shop = require('./public/shop');
 const http = require('http');
 const fs = require('fs');
 const path = require('path');
@@ -21,7 +22,6 @@ function loadProducts() {
 }
 
 loadProducts();
-fs.watchFile(PRODUCTS_PATH, { interval: 2000 }, () => loadProducts());
 
 function sendJson(res, statusCode, payload) {
   const body = JSON.stringify(payload);
@@ -62,13 +62,7 @@ function handleApi(req, res, url) {
 
   if (req.method === 'GET' && pathname === '/api/products') {
     const keyword = (searchParams.get('q') || '').trim().toLowerCase();
-    const items = keyword
-      ? productsCache.filter(product =>
-          product.name.toLowerCase().includes(keyword) ||
-          product.description.toLowerCase().includes(keyword)
-        )
-      : productsCache;
-
+    const items = Shop.search(productsCache, { keyword });
     return sendJson(res, 200, { items });
   }
 
@@ -92,14 +86,7 @@ function handleApi(req, res, url) {
           return sendJson(res, 422, { message: '購物車為空' });
         }
 
-        const invalidItem = cart.find(item => {
-          if (!item || typeof item.id !== 'string' || typeof item.quantity !== 'number') {
-            return true;
-          }
-          return !productsCache.some(product => product.id === item.id);
-        });
-
-        if (invalidItem) {
+        if (!Shop.validOrder(productsCache, cart)) {
           return sendJson(res, 400, { message: '購物車內容有誤' });
         }
 
@@ -129,6 +116,7 @@ const mimeTypes = {
   '.js': 'application/javascript; charset=utf-8',
   '.svg': 'image/svg+xml',
   '.json': 'application/json; charset=utf-8',
+  '.jpg': 'image/jpeg',
   '.ico': 'image/x-icon'
 };
 
@@ -156,6 +144,7 @@ function serveStatic(res, pathname) {
     const ext = path.extname(filePath).toLowerCase();
     const contentType = mimeTypes[ext] || 'application/octet-stream';
 
+    if (filePath === PRODUCTS_PATH) res.setHeader('X-Demo-Orders', 'enabled');
     fs.createReadStream(filePath)
       .on('open', () => {
         res.writeHead(200, { 'Content-Type': contentType });
@@ -180,6 +169,11 @@ const server = http.createServer((req, res) => {
   serveStatic(res, requestUrl.pathname);
 });
 
-server.listen(PORT, HOST, () => {
-  console.log(`POC 電商網站伺服器啟動於 http://${HOST}:${PORT}`);
-});
+if (require.main === module) {
+  fs.watchFile(PRODUCTS_PATH, { interval: 2000 }, loadProducts);
+  server.listen(PORT, HOST, () => {
+    console.log(`金紙香店展示站 http://${HOST}:${PORT}`);
+  });
+}
+
+module.exports = server;

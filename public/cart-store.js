@@ -1,70 +1,49 @@
 (() => {
   const STORAGE_KEY = 'poc-cart';
+  let products = [];
+  let memory = [];
+  let storage;
+  try {
+    storage = window.localStorage;
+  } catch {
+    // Private browsing can block access to storage.
+  }
+
+  const ready = fetch('data/products.json').then(async response => {
+    if (!response.ok) throw new Error('無法取得商品資料');
+    const data = await response.json();
+    products = Array.isArray(data) ? data : data.items;
+    if (!Array.isArray(products)) throw new Error('商品格式有誤');
+    return { products, canOrder: response.headers.get('X-Demo-Orders') === 'enabled' };
+  });
 
   function readCart() {
+    if (storage) {
+      try {
+        memory = Shop.restoreCart(products, JSON.parse(storage.getItem(STORAGE_KEY)));
+      } catch {
+        memory = [];
+      }
+    }
+    return memory;
+  }
+
+  function writeCart(items) {
+    memory = Shop.restoreCart(products, items);
     try {
-      const raw = window.localStorage.getItem(STORAGE_KEY);
-      if (!raw) return [];
-      const parsed = JSON.parse(raw);
-      return Array.isArray(parsed) ? parsed : [];
-    } catch (error) {
-      console.warn('讀取購物車失敗，已重置', error);
-      return [];
+      storage?.setItem(STORAGE_KEY, JSON.stringify(memory.map(({ id, quantity }) => ({ id, quantity }))));
+    } catch {
+      storage = null;
     }
+    window.dispatchEvent(new CustomEvent('cart:updated'));
   }
 
-  function writeCart(cart) {
-    try {
-      window.localStorage.setItem(STORAGE_KEY, JSON.stringify(cart));
-    } catch (error) {
-      console.warn('儲存購物車失敗', error);
-    }
+  function addItem(id, quantity) {
+    const next = [...readCart(), { id, quantity }];
+    if (!Shop.validOrder(products, next)) return false;
+    writeCart(next);
+    return true;
   }
 
-  function addItem(product, quantity) {
-    const cart = readCart();
-    const existing = cart.find(item => item.id === product.id);
-
-    if (existing) {
-      existing.quantity += quantity;
-    } else {
-      cart.push({
-        id: product.id,
-        name: product.name,
-        price: product.price,
-        quantity
-      });
-    }
-
-    writeCart(cart);
-    return cart;
-  }
-
-  function updateQuantity(productId, quantity) {
-    const cart = readCart();
-    const item = cart.find(entry => entry.id === productId);
-    if (!item) return cart;
-
-    if (quantity <= 0) {
-      const nextCart = cart.filter(entry => entry.id !== productId);
-      writeCart(nextCart);
-      return nextCart;
-    }
-
-    item.quantity = quantity;
-    writeCart(cart);
-    return cart;
-  }
-
-  function clearCart() {
-    writeCart([]);
-  }
-
-  window.CartStore = {
-    readCart,
-    writeCart,
-    addItem,
-    updateQuantity,
-    clearCart
-  };
+  window.CartStore = { ready, readCart, writeCart, addItem };
 })();

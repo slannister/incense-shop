@@ -66,6 +66,9 @@
 
     if (els.quantity) {
       els.quantity.value = '1';
+      els.quantity.max = String(product.inStock);
+      els.addButton.disabled = product.inStock < 1;
+      if (els.addButton.disabled) els.addButton.textContent = '已售完';
     }
 
     if (els.feedback) {
@@ -73,7 +76,7 @@
       els.feedback.textContent = '';
     }
 
-    document.title = `${product.name} | Drip & Brew`;
+    document.title = `${product.name} | 我是一間金紙香店`;
 
     if (els.image) {
       els.image.src = galleryImages[0] || product.image;
@@ -93,10 +96,7 @@
     }
 
     if (els.category) {
-      const categoryLabel = product.category
-        ? `${product.category}（${product.categoryId || ''} 類）`
-        : '未分類';
-      els.category.textContent = categoryLabel;
+      els.category.textContent = `${product.category} · 庫存 ${product.inStock} 件`;
     }
 
     if (els.highlights) {
@@ -220,21 +220,6 @@
     }
   }
 
-  function getSelectedQuantity() {
-    if (!els.quantity) return 1;
-    const value = Number.parseInt(els.quantity.value, 10);
-    if (Number.isNaN(value) || value <= 0) {
-      return 1;
-    }
-    return value;
-  }
-
-  function handleQuantityChange() {
-    if (!els.quantity) return;
-    const value = getSelectedQuantity();
-    els.quantity.value = String(value);
-  }
-
   function showFeedback(message) {
     if (!els.feedback) return;
     els.feedback.textContent = message;
@@ -243,17 +228,16 @@
 
   function handleAddToCartClick() {
     if (!currentProduct) return;
-    const quantity = getSelectedQuantity();
-    if (window.CartStore) {
-      window.CartStore.addItem(currentProduct, quantity);
-      window.dispatchEvent(new CustomEvent('cart:updated'));
+    if (!els.quantity.reportValidity()) return;
+    const quantity = els.quantity.valueAsNumber;
+    if (!CartStore.addItem(currentProduct.id, quantity)) {
+      showFeedback(`本商品庫存 ${currentProduct.inStock} 件，請確認購物車內的數量。`);
+      return;
     }
-    showFeedback(`已將 ${currentProduct.name} x${quantity} 加入購物車`);
+    showFeedback(`已將 ${currentProduct.name} × ${quantity} 加入購物車`);
   }
 
   async function init() {
-    els.quantity?.addEventListener('change', handleQuantityChange);
-    els.quantity?.addEventListener('input', handleQuantityChange);
     els.addButton?.addEventListener('click', handleAddToCartClick);
     els.lightboxPrev?.addEventListener('click', () => showNextImage(-1));
     els.lightboxNext?.addEventListener('click', () => showNextImage(1));
@@ -282,12 +266,7 @@
     }
 
     try {
-      const response = await fetch('data/products.json');
-      if (!response.ok) {
-        throw new Error('無法取得商品資料');
-      }
-      const data = await response.json();
-      const items = Array.isArray(data) ? data : Array.isArray(data.items) ? data.items : [];
+      const { products: items } = await CartStore.ready;
       const product = items.find(item => item.id === productId);
       if (!product) {
         throw new Error('查無此商品');

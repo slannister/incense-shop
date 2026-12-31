@@ -1,10 +1,11 @@
 {
-  "name": "web-project-poc",
+  "name": "incense-shop",
   "version": "0.1.0",
   "private": true,
-  "description": "Simple e-commerce proof of concept",
+  "description": "Taiwanese ritual goods storefront and demo order API",
   "main": "server.js",
   "scripts": {
-    "start": "node server.js"
+    "start": "node server.js",
+    "test": "node --test"
   }
 }
