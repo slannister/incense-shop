@@ -1,10 +1,11 @@
+const Shop = require('./public/shop');
 const http = require('http');
 const fs = require('fs');
 const path = require('path');
 
 const HOST = process.env.HOST || '127.0.0.1';
 const PORT = process.env.PORT || 3000;
-const PUBLIC_DIR = path.join(__dirname, 'public');
+const STATIC_DIR = path.join(__dirname, 'web', 'out');
 const PRODUCTS_PATH = path.join(__dirname, 'public', 'data', 'products.json');
 
 let productsCache = [];
@@ -21,7 +22,6 @@ function loadProducts() {
 }
 
 loadProducts();
-fs.watchFile(PRODUCTS_PATH, { interval: 2000 }, () => loadProducts());
 
 function sendJson(res, statusCode, payload) {
   const body = JSON.stringify(payload);
@@ -62,13 +62,7 @@ function handleApi(req, res, url) {
 
   if (req.method === 'GET' && pathname === '/api/products') {
     const keyword = (searchParams.get('q') || '').trim().toLowerCase();
-    const items = keyword
-      ? productsCache.filter(product =>
-          product.name.toLowerCase().includes(keyword) ||
-          product.description.toLowerCase().includes(keyword)
-        )
-      : productsCache;
-
+    const items = Shop.search(productsCache, { keyword });
     return sendJson(res, 200, { items });
   }
 
@@ -92,14 +86,7 @@ function handleApi(req, res, url) {
           return sendJson(res, 422, { message: '購物車為空' });
         }
 
-        const invalidItem = cart.find(item => {
-          if (!item || typeof item.id !== 'string' || typeof item.quantity !== 'number') {
-            return true;
-          }
-          return !productsCache.some(product => product.id === item.id);
-        });
-
-        if (invalidItem) {
+        if (!Shop.validOrder(productsCache, cart)) {
           return sendJson(res, 400, { message: '購物車內容有誤' });
         }
 
@@ -127,45 +114,51 @@ const mimeTypes = {
   '.html': 'text/html; charset=utf-8',
   '.css': 'text/css; charset=utf-8',
   '.js': 'application/javascript; charset=utf-8',
+  '.txt': 'text/plain; charset=utf-8',
+  '.webp': 'image/webp',
+  '.png': 'image/png',
   '.svg': 'image/svg+xml',
   '.json': 'application/json; charset=utf-8',
+  '.jpg': 'image/jpeg',
   '.ico': 'image/x-icon'
 };
 
-function serveStatic(res, pathname) {
-  let relativePath = pathname;
-
-  if (relativePath === '/' || relativePath === '') {
-    relativePath = 'index.html';
-  } else {
-    relativePath = relativePath.replace(/^\/+/, '');
+function serveStatic(req, res, pathname) {
+  if (!['GET', 'HEAD'].includes(req.method)) {
+    res.writeHead(405, { Allow: 'GET, HEAD' });
+    return res.end();
   }
-
-  const normalizedPath = path
-    .normalize(relativePath)
-    .replace(/^(\.\.[\\\/])+/, '');
-  const filePath = path.join(PUBLIC_DIR, normalizedPath);
-
+  let decoded;
+  try {
+    decoded = decodeURIComponent(pathname);
+    if (decoded.includes('\0')) throw new Error('Invalid path');
+  } catch {
+    res.writeHead(400);
+    return res.end();
+  }
+  const catalog = decoded === '/data/products.json';
+  const target = path.resolve(STATIC_DIR, '.' + decoded);
+  if (target !== STATIC_DIR && !target.startsWith(STATIC_DIR + path.sep)) {
+    res.writeHead(404);
+    return res.end();
+  }
+  const filePath = catalog ? PRODUCTS_PATH :
+    (decoded.endsWith('/') ? path.join(target, 'index.html') : target);
   fs.stat(filePath, (err, stat) => {
+    if (!err && stat.isDirectory()) {
+      res.writeHead(308, { Location: '/' + pathname.replace(/^\/+/, '') + '/' });
+      return res.end();
+    }
     if (err || !stat.isFile()) {
       res.writeHead(404, { 'Content-Type': 'text/plain; charset=utf-8' });
-      res.end('找不到頁面');
-      return;
+      return res.end('找不到頁面');
     }
 
     const ext = path.extname(filePath).toLowerCase();
-    const contentType = mimeTypes[ext] || 'application/octet-stream';
-
-    fs.createReadStream(filePath)
-      .on('open', () => {
-        res.writeHead(200, { 'Content-Type': contentType });
-      })
-      .on('error', error => {
-        console.error('讀取檔案失敗:', error);
-        res.writeHead(500, { 'Content-Type': 'text/plain; charset=utf-8' });
-        res.end('伺服器錯誤');
-      })
-      .pipe(res);
+    if (catalog) res.setHeader('X-Demo-Orders', 'enabled');
+    res.writeHead(200, { 'Content-Type': mimeTypes[ext] || 'application/octet-stream' });
+    if (req.method === 'HEAD') return res.end();
+    fs.createReadStream(filePath).on('error', () => res.destroy()).pipe(res);
   });
 }
 
@@ -177,9 +170,16 @@ const server = http.createServer((req, res) => {
     return;
   }
 
-  serveStatic(res, requestUrl.pathname);
+  serveStatic(req, res, requestUrl.pathname);
 });
 
-server.listen(PORT, HOST, () => {
-  console.log(`POC 電商網站伺服器啟動於 http://${HOST}:${PORT}`);
-});
+if (require.main === module) {
+  if (!fs.existsSync(path.join(STATIC_DIR, 'index.html'))) {
+    throw new Error('Build the storefront first with npm --prefix web run build');
+  }
+  server.listen(PORT, HOST, () => {
+    console.log(`金紙香店展示站 http://${HOST}:${PORT}`);
+  });
+}
+
+module.exports = server;
