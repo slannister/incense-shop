@@ -1,0 +1,6 @@
+[build]
+  command = "npx --yes pnpm@11.25.0 --dir web install --frozen-lockfile && npm run build"
+  publish = "web/out"
+
+[build.environment]
+  NODE_VERSION = "24"

@@ -1,0 +1,6 @@
+{
+  "framework": null,
+  "installCommand": "npx --yes pnpm@11.25.0 --dir web install --frozen-lockfile",
+  "buildCommand": "npm run build",
+  "outputDirectory": "web/out"
+}

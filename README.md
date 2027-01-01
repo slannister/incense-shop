@@ -33,6 +33,8 @@ Open [the local storefront](http://127.0.0.1:3000/). To try it in Chinese, follo
 
 The Next.js app in [web/](web/) statically generates the catalog and each product page. The asset script copies photos, data and a redirect for old `product.html?id=…` links. Rebuild after editing the product data and restart the Node server. For frontend development, run `pnpm dev` inside `web/`. Only the local Node server adds the `X-Demo-Orders: enabled` header that enables test orders.
 
+Netlify and Vercel previews run the root build script and publish the static export in `web/out/` at the domain root. The `public/` directory holds catalog sources and the old product redirect. It cannot serve as the site root.
+
 The Pages workflow builds `web/out/` on pushes to `main` and can also run manually. The repository subpath must be set at build time. To reproduce the Pages checks locally, run these commands from the repository root after installing dependencies.
 
 ```sh
