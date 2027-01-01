@@ -1,12 +1,17 @@
 # 我是一間金紙香店 · Incense Shop
 
-A Traditional Chinese storefront for Taiwanese ritual goods. Search by an object, a deity or a motif, then inspect product photos and build a cart. The browser and the Node.js order API share the same catalog search and stock checks.
+A Traditional Chinese Next.js storefront for Taiwanese ritual goods. Search by an object, a deity or a motif, then inspect product photos and build a cart. The browser and the Node.js order API share the same catalog search and stock checks.
 
 ## Try the store
 
-Use Node.js 20 or later. The app and its tests use built-in modules, with no build or install step.
+Use Node.js 24 and pnpm 11. Build the Next.js App Router site, then run the demo order server from the repository root.
 
 ```sh
+cd web
+pnpm install --frozen-lockfile
+pnpm typecheck
+pnpm build
+cd ..
 npm test
 npm start
 ```
@@ -21,11 +26,18 @@ Open [the local storefront](http://127.0.0.1:3000/). To try it in Chinese, follo
 
 - [products.json](public/data/products.json) keeps the original product IDs, prices, photos and stock counts. Descriptive labels come from the packaging in the photographs. Numbered listings distinguish catalog records that share a photo. They do not imply different physical specifications.
 - [shop.js](public/shop.js) normalizes full-width characters and matches every space-separated term across the name, category, description and tags. The storefront applies category and price controls before pagination. The Node endpoint accepts the same search terms at `GET /api/products?q=虎爺+元寶`.
-- [cart-store.js](public/cart-store.js) saves only IDs and quantities in local storage. It restores current prices and stock from the catalog. If the browser blocks storage, the cart lasts for the current page.
+- The [React cart provider](web/app/cart.tsx) saves only IDs and quantities in local storage. It restores current prices and stock from the catalog. If the browser blocks storage, the cart stays in memory while the provider is mounted.
 - [server.js](server.js) validates positive integer quantities and cumulative stock per product at `POST /api/orders`. Orders stay in process memory. The demo does not charge customers, reserve inventory or arrange delivery.
 
 ## Deployment and checks
 
-GitHub Pages publishes `public/` on pushes to `main`. Relative links work under a project subdirectory. Only the local Node server adds the `X-Demo-Orders: enabled` header to the catalog response, so static builds display a disabled checkout action.
+The Next.js app in [web/](web/) statically generates the catalog and each product page. The asset script copies photos, data and a redirect for old `product.html?id=…` links. Rebuild after editing the product data and restart the Node server. For frontend development, run `pnpm dev` inside `web/`. Only the local Node server adds the `X-Demo-Orders: enabled` header that enables test orders.
 
-`npm test` runs offline catalog, cart and request-handler tests. To check the static version separately, serve the directory with `python3 -m http.server 8080 --directory public` and visit [the static preview](http://localhost:8080/).
+The Pages workflow builds `web/out/` on pushes to `main` and can also run manually. The repository subpath must be set at build time. To reproduce the Pages checks locally, run these commands from the repository root after installing dependencies.
+
+```sh
+(cd web && NEXT_PUBLIC_BASE_PATH=/incense-shop pnpm build)
+NEXT_PUBLIC_BASE_PATH=/incense-shop npm test
+```
+
+Rebuild without the prefix before using `npm start`. Tests cover inventory, search, stock limits, order requests, static page links and the demo checkout header. Export checks require the site to have been built.

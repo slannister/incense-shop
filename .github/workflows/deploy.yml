@@ -25,16 +25,28 @@ jobs:
       - name: Setup Node
         uses: actions/setup-node@v4
         with:
-          node-version: 20  # 若只部署純 HTML/CSS，可省略
+          node-version: 24
 
-      # 如果需要編譯或打包，這裡跑 npm/yarn build
-      # - run: npm ci
-      # - run: npm run build
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 11.25.0
+
+      - run: pnpm install --frozen-lockfile
+        working-directory: web
+
+      - run: pnpm build
+        working-directory: web
+        env:
+          NEXT_PUBLIC_BASE_PATH: /incense-shop
+
+      - run: npm test
+        env:
+          NEXT_PUBLIC_BASE_PATH: /incense-shop
 
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
         with:
-          path: public  # 要部署的目錄（你的靜態網站）
+          path: web/out
 
   deploy:
     needs: build
