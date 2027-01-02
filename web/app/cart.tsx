@@ -30,6 +30,7 @@ export function CartProvider({ children }: { children: ReactNode }) {
   const [canOrder, setCanOrder] = useState(false);
   const [sending, setSending] = useState(false);
   const [notice, setNotice] = useState('');
+  const [receipt, setReceipt] = useState<{ id: string; items: Cart; total: number } | null>(null);
   const panel = useRef<HTMLDialogElement>(null);
 
   useEffect(() => {
@@ -37,6 +38,7 @@ export function CartProvider({ children }: { children: ReactNode }) {
       try {
         const raw = localStorage.getItem(storageKey);
         setCart(Shop.restoreCart(products, raw && JSON.parse(raw)));
+        setReceipt(null);
       } catch {
         setPersistent(false);
       }
@@ -62,6 +64,7 @@ export function CartProvider({ children }: { children: ReactNode }) {
   }, []);
 
   function save(next: Cart) {
+    setReceipt(null);
     setCart(next);
     setNotice('');
     try {
@@ -85,19 +88,24 @@ export function CartProvider({ children }: { children: ReactNode }) {
   }
 
   async function checkout() {
-    if (!canOrder || sending || !Shop.validOrder(products, cart)) return;
+    if (sending || !Shop.validOrder(products, cart)) return;
     setSending(true);
     const submitted = lines(cart);
     try {
-      const response = await fetch('/api/orders', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ cart: submitted }),
-      });
-      if (!response.ok) throw new Error('Order rejected');
-      const { order } = await response.json();
+      let id = 'DEMO-' + Date.now().toString(36).toUpperCase();
+      if (canOrder) {
+        const response = await fetch('/api/orders', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ cart: submitted }),
+        });
+        if (!response.ok) throw new Error('Order rejected');
+        const { order } = await response.json();
+        if (!order?.id) throw new Error('Missing test order number');
+        id = order.id;
+      }
       save([]);
-      setNotice(`測試訂單 ${order.id} 已建立，不會扣款或寄送。`);
+      setReceipt({ id, items: cart, total });
     } catch {
       setNotice('無法送出測試訂單。已保留購物車，請稍後再試。');
     } finally {
@@ -119,14 +127,27 @@ export function CartProvider({ children }: { children: ReactNode }) {
         </div>
       </header>
       {children}
-      <dialog ref={panel} className="basket" aria-labelledby="basket-title">
+      <dialog ref={panel} className="basket" onClose={() => setReceipt(null)} aria-labelledby="basket-title">
         <div className="row">
-          <h2 id="basket-title">購物車</h2>
+          <h2 id="basket-title">{receipt ? '模擬結帳完成' : '購物車'}</h2>
           <button className="close" aria-label="關閉購物車" onClick={() => panel.current?.close()}>×</button>
         </div>
         {!persistent && <p>無法保存購物車，重新整理後可能會清空。</p>}
         <p role="status">{notice}</p>
-        {!cart.length && !notice && <p>購物車還是空的。</p>}
+        {receipt && <section className="receipt" role="status">
+          <div className="seal" aria-hidden="true">✓</div>
+          <strong>已完成這次選購體驗</strong>
+          <p>這是模擬訂單，不會扣款、出貨或保留庫存。</p>
+          <small>展示編號　{receipt.id}</small>
+          {receipt.items.map(item => (
+            <div className="row line" key={item.id}>
+              <span>{item.name} × {item.quantity}</span>
+              <strong>{price(item.quantity * item.price)}</strong>
+            </div>
+          ))}
+          <p className="row"><span>模擬總額</span><strong>{price(receipt.total)}</strong></p>
+        </section>}
+        {!cart.length && !notice && !receipt && <p>購物車還是空的。</p>}
         {cart.map(item => (
           <div className="line" key={item.id}>
             <div className="row"><strong>{item.name}</strong><span>{price(item.price * item.quantity)}</span></div>
@@ -142,8 +163,9 @@ export function CartProvider({ children }: { children: ReactNode }) {
         {cart.length > 0 && (
           <>
             <p className="row"><span>合計</span><strong>{price(total)}</strong></p>
-            <button className="button full" disabled={!canOrder || sending} onClick={checkout}>
-              {!canOrder ? '展示模式，暫不接單' : sending ? '送出中…' : '送出測試訂單'}
+            <p className="disclaimer">僅供體驗，不會扣款或出貨。完成後將清空購物車。</p>
+            <button className="button full" disabled={sending} onClick={checkout}>
+              {sending ? '處理中…' : '模擬結帳'}
             </button>
           </>
         )}
