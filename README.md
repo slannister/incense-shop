@@ -1,5 +1,7 @@
 # 我是一間金紙香店 · Incense Shop
 
+**[體驗選物與模擬結帳 · Open the PR preview](https://deploy-preview-2--incense-shop.netlify.app)** · No sign-in or payment required.
+
 A Traditional Chinese Next.js storefront for Taiwanese ritual goods. Search by an object, a deity or a motif, then inspect product photos and build a cart. The browser and the Node.js order API share the same catalog search and stock checks.
 
 ## Quick tour
