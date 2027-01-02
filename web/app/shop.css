@@ -74,7 +74,7 @@ img { display: block; width: 100%; height: auto; }
 .grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 38px 22px; }
 article { display: flex; flex-direction: column; }
 .cardPhoto { overflow: hidden; margin-bottom: 14px; border-radius: 4px; background: #ece4d6; }
-.cardPhoto img { aspect-ratio: 1; object-fit: cover; transition: transform .28s; }
+.cardPhoto img { aspect-ratio: 1; object-fit: contain; transition: transform .28s; }
 article a:hover img { transform: scale(1.035); }
 .cardFoot { margin-top: auto; padding-top: 10px; font-weight: 600; gap: 4px; }
 .cardFoot button { color: var(--red); padding: 7px 12px; font-size: .9rem; border: 1px solid #caa591; }
@@ -146,3 +146,13 @@ footer { margin-top: 88px; border-top: 1px solid var(--line); padding: 32px 0; c
   .cardPhoto img { transition: none; }
   article a:hover img { transform: none; }
 }
+
+.receipt { margin-top: 22px; text-align: center; }
+.seal {
+  display: grid; place-items: center; margin: 0 auto 14px; width: 50px; height: 50px;
+  border: 1px solid var(--red); color: var(--red); border-radius: 50%; font-size: 24px;
+}
+.receipt .line { text-align: left; }
+.receipt .line strong { white-space: nowrap; }
+.disclaimer, .receipt p:not(.row), .receipt small { font-size: .9rem; color: var(--muted); }
+.receipt small { display: block; padding: 6px 0 18px; border-bottom: 1px dashed var(--line); }

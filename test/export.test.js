@@ -46,7 +46,7 @@ test('the local server serves Next pages and redirects directory links', { skip 
   assert.equal((await request('/..%2F..%2Fserver.js')).status, 404);
 });
 
-test('only the local catalog opts into demo checkout on HEAD', async () => {
+test('only the local catalog opts into the demo order API on HEAD', async () => {
   const response = await request('/data/products.json', 'HEAD');
   assert.equal(response.headers['X-Demo-Orders'], 'enabled');
   assert.equal(response.body, '');
@@ -71,5 +71,6 @@ test('the Next build includes catalog, cart and mobile styles', { skip }, () => 
   ).join('');
   assert.match(css, /\.cardPhoto/);
   assert.match(css, /\.basket/);
+  assert.match(css, /\.receipt/);
   assert.match(css, /@media[^{}]*max-width/);
 });
